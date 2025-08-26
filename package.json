@@ -1,0 +1,21 @@
+{
+  "name": "dark-with-light",
+  "displayName": "Dark+ With Light+",
+  "description": "Use the Default Dark+ for most of the GUI, but Light+ for the editor",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Dark+ With Light+",
+        "uiTheme": "vs",
+        "path": "./themes/Dark+ With Light+-color-theme.json"
+      }
+    ]
+  }
+}
