@@ -1,60 +1,75 @@
-# Comments start with # and continue to the end of the line
-# Once all comments are removed, the remainder of the file must consist
-# entirely of whitespace, and JSON keys for colours that are to be copied from Dark+
-# All other colours are copied from Light+
-# (TODO: allow manually specifying the colour with <key-name>[colour])
-# Text Area (Keep Light+)
-	# Autocomplete (keep Light+)
-	#editorSuggestWidget.background
-	#editorSuggestWidget.border
-	#editorSuggestWidget.focusHighlightForeground
-	#editorSuggestWidget.foreground
-	#editorSuggestWidget.highlightForeground
-	#editorSuggestWidget.selectedBackground
-	#editorSuggestWidget.selectedForeground
-	#editorSuggestWidget.selectedIconForeground
-	#editorSuggestWidgetStatus.foreground
+// Comments start with // and continue to the end of the line
+// Once all comments are removed, the remainder of the file must consist
+// entirely of whitespace, and one of the following forms:
+//	<key-name>
+//	<key-name>=<key-name>
+//	<key-name>=#<RGB>[A]
+// NO whitespace is allowed INSIDE any of the above
+// The first form above means to copy from Dark+
+// The second form means to copy the value of the Dark+ key
+// And the third form means to use the given RGB colour
+// All other colours are copied from Light+
+// (TODO: allow manually specifying the colour with <key-name>[colour])
 
-# Line Number column (Change to Dark+?)
-	#editorGutter.addedBackground
-	#editorGutter.background
-	#editorGutter.commentRangeForeground
-	#editorGutter.deletedBackground
-	#editorGutter.foldingControlForeground
-	#editorGutter.modifiedBackground
-	#editorLineNumber.activeForeground
-	#editorLineNumber.foreground
+
+// TODO: FIX the following:
+// When hovering, the following are in Dark+, but are in Light+ when no following
+//		Editor text suggestions (should always be in Light+)
+//		Ctrl-P (should always be dark+)
+//		Toasts? (like when VScode needs an update)
+
+// Text Area (Keep Light+)
+	// Autocomplete (keep Light+)
+	//editorSuggestWidget.background
+	//editorSuggestWidget.border
+	//editorSuggestWidget.focusHighlightForeground
+	//editorSuggestWidget.foreground = 3cff
+	//editorSuggestWidget.highlightForeground
+	//editorSuggestWidget.selectedBackground
+	//editorSuggestWidget.selectedForeground
+	//editorSuggestWidget.selectedIconForeground
+	//editorSuggestWidgetStatus.foreground
+
+// Line Number column (Change to Dark+?)
+	//editorGutter.addedBackground
+	//editorGutter.background
+	//editorGutter.commentRangeForeground
+	//editorGutter.deletedBackground
+	//editorGutter.foldingControlForeground
+	//editorGutter.modifiedBackground
+	//editorLineNumber.activeForeground
+	//editorLineNumber.foreground
 	
 
-# When Ctrl clicking a definitions, Keep Light+
-	#peekViewEditor.background
-	#peekViewEditor.matchHighlightBackground
-	#peekViewEditorGutter.background
-	#peekView.border
-	#peekViewTitle.background[1a85ffc0] # change alpha from 1a?, needed as it goes over both dark and light stuff
-	#peekViewTitleDescription.foreground
-	#peekViewTitleLabel.foreground
+// When Ctrl clicking a definitions, Keep Light+
+	//peekViewEditor.background
+	//peekViewEditor.matchHighlightBackground
+	//peekViewEditorGutter.background
+	//peekView.border
+	//peekViewTitle.background[1a85ffc0] // change alpha from 1a?, needed as it goes over both dark and light stuff
+	//peekViewTitleDescription.foreground
+	//peekViewTitleLabel.foreground
 
-# Search box
+// Search box
 	editorWidget.background
 	editorWidget.border
 	editorWidget.foreground
 
-## Outside Area
-	# Topmost area
+//// Outside Area
+	// Topmost area
 	titleBar.activeBackground
 	titleBar.activeForeground
 	titleBar.inactiveBackground
 	titleBar.inactiveForeground
 
-# Imediately above text area
+// Imediately above text area
 	breadcrumb.background
 	breadcrumb.activeSelectionForeground
 	breadcrumb.focusForeground
 	breadcrumb.foreground
-	#breadcrumbPicker.background # Keep Light+ # When you click on the file/folder names at the top; sadly this draws "foreground" on top.
+	//breadcrumbPicker.background // Keep Light+ // When you click on the file/folder names at the top; sadly this draws "foreground" on top.
 
-# imediately above breadcrumb
+// imediately above breadcrumb
 	tab.activeBackground
 	tab.activeForeground
 	tab.activeModifiedBorder
@@ -73,7 +88,7 @@
 	editorGroupHeader.noTabsBackground
 	editorGroupHeader.tabsBackground
 
-# Lists, including Ctrl-P, notification toasts, and LHS
+// Lists, including Ctrl-P, notification toasts, and LHS
 	list.hoverBackground 
 	list.activeSelectionBackground
 	list.activeSelectionForeground
@@ -87,7 +102,7 @@
 	list.invalidItemForeground
 	list.warningForeground
 
-# Menu bar and context menues
+// Menu bar and context menues
 	menu.background
 	menu.foreground
 	menu.selectionBackground
@@ -97,37 +112,38 @@
 	menubar.selectionForeground
 	disabledForeground
 
-# LHS
+// LHS
 	sideBarSectionHeader.background
 	sideBarSectionHeader.border
-	icon.foreground # Icons?
+	icon.foreground // Icons?
 	sideBar.background
 	sideBar.dropBackground
-	sideBar.foreground
+	sideBar.foreground=foreground // Because it's null in Dark+, but inherits from this
+	sideBarTitle.background
 	sideBarTitle.foreground
 
-# Ctrl-P, keep Light+
-	#quickInput.background
-	#quickInput.foreground
-	#quickInputList.focusBackground
-	#quickInputList.focusForeground
-	#quickInputList.focusIconForeground
-	#quickInputTitle.background
+// Ctrl-P, keep Light+
+	//quickInput.background
+	//quickInput.foreground
+	//quickInputList.focusBackground
+	//quickInputList.focusForeground
+	//quickInputList.focusIconForeground
+	//quickInputTitle.background
 
-## Has to be white:
-	# panel (bottom area), as normal text uses editor.foreground colour
-	# editorHoverWidget, tooltips (often draws editor.foreground on it)
+//// Has to be white:
+	// panel (bottom area), as normal text uses editor.foreground colour
+	// editorHoverWidget, tooltips (often draws editor.foreground on it)
 
-# Things I DON'T like, but are sadly needed:
-	# These are for when you hover over stuff in the editor; sadly it sometimes draws text
-	# with editor.foreground and not editorHoverWidget.foreground, so they need to stay at Light+
-	#editorHoverWidget.background
-	#editorHoverWidget.border
-	#editorHoverWidget.foreground
-	#editorHoverWidget.highlightForeground
-	#editorHoverWidget.statusBarBackground
+// Things I DON'T like, but are sadly needed:
+	// These are for when you hover over stuff in the editor; sadly it sometimes draws text
+	// with editor.foreground and not editorHoverWidget.foreground, so they need to stay at Light+
+	//editorHoverWidget.background
+	//editorHoverWidget.border
+	//editorHoverWidget.foreground
+	//editorHoverWidget.highlightForeground
+	//editorHoverWidget.statusBarBackground
 
-	# input (text boxes for search etc.), often drawn on a white background, and it looks worse then white on black
-# Brokenish:
-	# list.warningForeground is often drawn on the top tabs, as well as bottom stuff?
-	# files when you click the breadcrumb thingy
+	// input (text boxes for search etc.), often drawn on a white background, and it looks worse then white on black
+// Brokenish:
+	// list.warningForeground is often drawn on the top tabs, as well as bottom stuff?
+	// files when you click the breadcrumb thingy
