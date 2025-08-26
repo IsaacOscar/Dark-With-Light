@@ -3,6 +3,8 @@
   "displayName": "Dark+ With Light+",
   "description": "Use the Default Dark+ for most of the GUI, but Light+ for the editor",
   "version": "0.0.1",
+  "repository": "https://github.com/IsaacOscar/Dark-With-Light",
+  "publisher": "IsaacOscar",
   "engines": {
     "vscode": "^1.103.0"
   },
